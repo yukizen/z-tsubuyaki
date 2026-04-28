@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zのつぶやき</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <h1 class="logo">z のつぶやき</h1>
+    <p class="tagline">思ったことを、つぶやこう。</p>
+
+    <div class="tab-buttons">
+      <button id="tab-login" class="tab-btn active" onclick="switchTab('login')">ログイン</button>
+      <button id="tab-signup" class="tab-btn" onclick="switchTab('signup')">新規登録</button>
+    </div>
+
+    <form id="auth-form" onsubmit="handleSubmit(event)">
+      <input
+        type="email"
+        id="email"
+        placeholder="メールアドレス"
+        required
+        autocomplete="email"
+      />
+      <input
+        type="password"
+        id="password"
+        placeholder="パスワード（6文字以上）"
+        minlength="6"
+        required
+        autocomplete="current-password"
+      />
+      <button type="submit" id="submit-btn">ログイン</button>
+    </form>
+
+    <p id="error-msg" class="error-msg hidden"></p>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
